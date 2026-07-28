@@ -12,4 +12,6 @@ and the project intends to follow
 
 - Initial Python package and Typer command-line interface.
 - Project safety, contribution, security, and citation documentation.
+- Project roadmap, architecture direction, milestones, new-chat handoff, and
+  required changelog-maintenance policy for future work.
 
