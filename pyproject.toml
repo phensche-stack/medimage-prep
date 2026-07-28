@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "medimage-prep"
+version = "0.1.0"
+description = "An educational CLI for reproducible medical-image preprocessing."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [
+    { name = "PRESTON HENSCHEL" }
+]
+dependencies = [
+    "typer>=0.16,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.12,<1",
+]
+
+[project.scripts]
+medimage-prep = "medimage_prep.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medimage_prep"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
