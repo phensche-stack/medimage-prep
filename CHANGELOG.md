@@ -11,6 +11,7 @@ and the project intends to follow
 ### Added
 
 - Initial Python package and Typer command-line interface.
+- Initial CLI tests for help and installed-version output.
 - Project safety, contribution, security, and citation documentation.
 - Project roadmap, architecture direction, milestones, new-chat handoff, and
   required changelog-maintenance policy for future work.

@@ -190,8 +190,8 @@ Create `medimage-prep preprocess INPUT OUTPUT`.
 
 ## Current status
 
-The documentation foundation has been merged into `main`. This roadmap is
-being added on branch `docs/roadmap`.
+The documentation foundation and roadmap have been merged into `main`. Initial
+CLI tests are being added on branch `test/cli-foundation`.
 
 The current CLI supports:
 
@@ -202,12 +202,10 @@ python -m medimage_prep --help
 ```
 
 No medical-image library or preprocessing feature has been added yet. The
-`tests` directory is currently empty.
+initial test suite covers root help and installed-version output.
 
-After this roadmap is merged, the next task is to create a test-focused branch
-and add the initial CLI tests. After the CLI foundation is tested, begin
-milestone 0.1 by planning the safe NIfTI inspection slice before implementing
-DICOM support.
+After the CLI-test branch is merged, begin milestone 0.1 by planning the safe
+NIfTI inspection slice before implementing DICOM support.
 
 ## New-chat handoff
 
