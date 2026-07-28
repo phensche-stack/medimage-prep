@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "medimage-prep"
 version = "0.1.0"
 description = "An educational CLI for reproducible medical-image preprocessing."
+readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 authors = [
