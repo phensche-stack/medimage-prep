@@ -38,3 +38,6 @@ It is not intended or validated for clinical use.
 - Run the tests and Ruff after making changes.
 - Clearly separate passing tests from tests that reveal existing bugs.
 - Do not change tests merely to make the implementation pass.
+- Before committing any code, test, documentation, configuration, or workflow
+  change, update the appropriate section under `[Unreleased]` in
+  `CHANGELOG.md` on the same branch.
