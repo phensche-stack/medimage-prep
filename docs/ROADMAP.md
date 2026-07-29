@@ -14,9 +14,11 @@ de-identification.
 
 ## Working approach
 
-The project owner is writing the application code as a guided learning
-exercise. The AI assistant should explain unfamiliar concepts, review the
-implementation, and handle most unit-test and documentation writing.
+The project owner is writing both the application logic and CLI code as a
+guided learning exercise. The AI assistant should explain unfamiliar concepts,
+guide and review the implementation, and handle most unit-test and
+documentation writing. The assistant should not write application or CLI code
+unless the project owner explicitly requests it.
 
 Work in small stages:
 
@@ -190,8 +192,9 @@ Create `medimage-prep preprocess INPUT OUTPUT`.
 
 ## Current status
 
-The documentation foundation and roadmap have been merged into `main`. Initial
-CLI tests are being added on branch `test/cli-foundation`.
+The documentation foundation, roadmap, and initial CLI tests have been merged
+into `main`. Safe NIfTI metadata inspection is being developed on branch
+`feature/nifti-inspection`.
 
 The current CLI supports:
 
@@ -201,11 +204,16 @@ medimage-prep version-info
 python -m medimage_prep --help
 ```
 
-No medical-image library or preprocessing feature has been added yet. The
-initial test suite covers root help and installed-version output.
+NiBabel is now a project dependency. The `inspect` command and its internal
+inspector support safe human-readable metadata extraction from 3D and 4D
+NIfTI-1/NIfTI-2 images without materializing the voxel array. Tests use
+generated synthetic images and cover valid spatial/temporal metadata, fallback
+affines, missing paths, directories, corrupt headers, and unsupported
+dimensions.
 
-After the CLI-test branch is merged, begin milestone 0.1 by planning the safe
-NIfTI inspection slice before implementing DICOM support.
+The next task is to add versioned JSON output to
+`medimage-prep inspect INPUT`. DICOM support remains out of scope until the
+NIfTI inspection slice is complete.
 
 ## New-chat handoff
 
@@ -213,8 +221,9 @@ When starting a new AI chat, open the repository root and use this prompt:
 
 > Read `AGENTS.md` and `docs/ROADMAP.md` completely, inspect the repository and
 > Git status, then continue from the Current status section. Explain each stage
-> in beginner-friendly language. I will write most application code; you
-> should write unit tests and documentation.
+> in beginner-friendly language. I will write the application logic and CLI
+> code; you should guide and review that work, then write unit tests and
+> documentation.
 
 Before beginning work, confirm the active branch and working tree:
 

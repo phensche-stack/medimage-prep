@@ -10,6 +10,11 @@ It is not intended or validated for clinical use.
 
 - Explain unfamiliar medical-imaging and programming concepts in
   beginner-friendly language.
+- Let me implement both application logic and CLI code as part of the learning
+  exercise. Guide and review that code rather than writing it unless I
+  explicitly ask for implementation.
+- Handle most unit-test and documentation writing after I implement the
+  corresponding behavior.
 - Plan significant changes before implementing them.
 - Work in small stages and do not expand beyond the requested stage.
 - Prefer clear code over clever or overly abstract code.

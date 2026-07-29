@@ -9,10 +9,11 @@ make clinical decisions.
 
 ## Project status
 
-The project is in its initial development stage. The current command-line
-interface only reports the installed package version. Planned support includes
-DICOM and NIfTI inspection, conversion, spatial validation, resampling,
-reorientation, normalization, and reproducibility manifests.
+The project is in its initial development stage. The command-line interface
+can report its installed version and inspect safe technical metadata from 3D
+and 4D NIfTI-1/NIfTI-2 images. Planned support includes DICOM inspection,
+conversion, spatial validation, resampling, reorientation, normalization, and
+reproducibility manifests.
 
 Only synthetic or properly de-identified public data should be used during
 development. The software does not guarantee complete de-identification.
@@ -49,7 +50,29 @@ Run the CLI:
 ```powershell
 medimage-prep --help
 medimage-prep version-info
+medimage-prep inspect path\to\image.nii.gz
 ```
+
+## NIfTI inspection
+
+Inspect a local `.nii` or `.nii.gz` image:
+
+```powershell
+medimage-prep inspect path\to\image.nii.gz
+```
+
+The command reports an allowlisted set of technical fields: format,
+dimensions, voxel and temporal spacing, declared units, stored data type,
+orientation, origin, selected affine, and qform/sform codes. It does not print
+the complete header or materialize the voxel array.
+
+The initial implementation supports only 3D and 4D NIfTI-1/NIfTI-2 images. A
+successful inspection means the header and required metadata could be read; it
+does not prove that the complete voxel payload is uncorrupted or that the
+declared spatial metadata is scientifically correct.
+
+If both qform and sform codes are zero, the command warns that orientation is
+based on NiBabel's fallback affine.
 
 Run the quality checks:
 
