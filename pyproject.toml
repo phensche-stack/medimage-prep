@@ -13,6 +13,7 @@ authors = [
     { name = "PRESTON HENSCHEL" }
 ]
 dependencies = [
+    "nibabel>=5.3,<6",
     "typer>=0.16,<1",
 ]
 
