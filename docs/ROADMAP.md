@@ -14,11 +14,19 @@ de-identification.
 
 ## Working approach
 
-The project owner is writing both the application logic and CLI code as a
-guided learning exercise. The AI assistant should explain unfamiliar concepts,
-guide and review the implementation, and handle most unit-test and
-documentation writing. The assistant should not write application or CLI code
-unless the project owner explicitly requests it.
+The project owner writes all application logic and CLI code as a guided
+learning exercise. Before each new implementation stage, the AI assistant
+should provide a concept-first lesson covering the required vocabulary,
+design ideas, and likely pitfalls. Examples should be small and unrelated to
+the project's application or CLI code so the owner practices transferring the
+new skill instead of copying a project-specific solution.
+
+After the lesson, the owner should implement the project behavior. The AI
+assistant should answer questions by teaching reusable concepts, then guide
+and review the owner's work. It should not supply or incrementally dictate
+application or CLI code unless the owner explicitly asks for implementation.
+The assistant handles most unit-test and documentation writing after the
+corresponding behavior is implemented.
 
 Work in small stages:
 
@@ -192,38 +200,47 @@ Create `medimage-prep preprocess INPUT OUTPUT`.
 
 ## Current status
 
-The documentation foundation, roadmap, and initial CLI tests have been merged
-into `main`. Safe NIfTI metadata inspection is being developed on branch
-`feature/nifti-inspection`.
+The documentation foundation, initial CLI tests, and safe human-readable NIfTI
+inspection have been merged into `main`. Versioned JSON inspection output is
+implemented and tested on branch `feature/nifti-json-output`; it has not yet
+been merged.
 
 The current CLI supports:
 
 ```powershell
 medimage-prep --help
 medimage-prep version-info
+medimage-prep inspect INPUT
+medimage-prep inspect INPUT --json
 python -m medimage_prep --help
 ```
 
 NiBabel is now a project dependency. The `inspect` command and its internal
-inspector support safe human-readable metadata extraction from 3D and 4D
-NIfTI-1/NIfTI-2 images without materializing the voxel array. Tests use
-generated synthetic images and cover valid spatial/temporal metadata, fallback
-affines, missing paths, directories, corrupt headers, and unsupported
-dimensions.
+inspector support safe human-readable and schema-versioned JSON metadata
+extraction from 3D and 4D NIfTI-1/NIfTI-2 images without materializing the
+voxel array. JSON schema version 1 uses an explicit metadata allowlist, keeps
+3D temporal fields as null, and embeds fallback-affine warnings in the JSON
+document.
 
-The next task is to add versioned JSON output to
-`medimage-prep inspect INPUT`. DICOM support remains out of scope until the
-NIfTI inspection slice is complete.
+Tests use generated synthetic images and cover valid spatial/temporal
+metadata, exact JSON schema safety, serialization before and after partial
+inspection failures, fallback affines, missing paths, directories, corrupt
+headers, unsupported dimensions, output-stream isolation, and CLI exit codes.
+
+After this branch is reviewed and merged, the next milestone 0.1 slice is a
+lesson and plan for safe DICOM series recognition and metadata inspection.
+Pydicom should not be added until that slice begins.
 
 ## New-chat handoff
 
 When starting a new AI chat, open the repository root and use this prompt:
 
 > Read `AGENTS.md` and `docs/ROADMAP.md` completely, inspect the repository and
-> Git status, then continue from the Current status section. Explain each stage
-> in beginner-friendly language. I will write the application logic and CLI
-> code; you should guide and review that work, then write unit tests and
-> documentation.
+> Git status, then continue from the Current status section. Use a lesson-based
+> approach: teach the required concepts and skills with general examples that
+> are unrelated to the project code, then let me apply the lesson by writing
+> all application logic and CLI code. Guide and review my implementation, then
+> write unit tests and documentation.
 
 Before beginning work, confirm the active branch and working tree:
 

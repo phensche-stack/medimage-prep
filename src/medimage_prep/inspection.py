@@ -70,3 +70,30 @@ class NiftiInspector:
         self.affine = tuple(affine_rows)
         self.qform_code = int(nifti.get_qform(coded=True)[1])
         self.sform_code = int(nifti.get_sform(coded=True)[1])
+
+    def to_dict(self) -> dict[str, object]:
+        """Returns inspected NIfTI data as a dict."""
+        if self.sform_code is None:
+            raise ValueError("Image has not yet been inspected")
+        warning_list = []
+        if self.qform_code == 0 and self.sform_code == 0:
+            warning_list.append(
+                "No declared qform or sform; orientation uses a fallback affine."
+            )
+        json_dict = {
+            "schema_version": 1,
+            "format": self.format_name,
+            "dimensions": self.dimensions,
+            "voxel_spacing": self.voxel_spacing,
+            "spatial_units": self.spatial_units,
+            "temporal_spacing": self.temporal_spacing,
+            "temporal_units": self.temporal_units,
+            "data_type": self.data_type,
+            "orientation": self.orientation,
+            "origin": self.origin,
+            "affine": self.affine,
+            "qform_code": self.qform_code,
+            "sform_code": self.sform_code,
+            "warnings": warning_list,
+        }
+        return json_dict

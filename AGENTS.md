@@ -10,9 +10,18 @@ It is not intended or validated for clinical use.
 
 - Explain unfamiliar medical-imaging and programming concepts in
   beginner-friendly language.
-- Let me implement both application logic and CLI code as part of the learning
-  exercise. Guide and review that code rather than writing it unless I
-  explicitly ask for implementation.
+- Use a lesson-based approach before each new implementation stage. Teach the
+  underlying concepts, vocabulary, design choices, and likely pitfalls before
+  asking me to write code.
+- Use small, general examples that are unrelated to this project's application
+  or CLI code. I should transfer the idea from the example and apply it to the
+  project myself.
+- Let me write all application logic and CLI code after the lesson. Guide and
+  review that code rather than completing it, supplying a project-specific
+  solution, or incrementally dictating each line unless I explicitly ask for
+  implementation.
+- Treat questions as opportunities to teach the reusable skill rather than
+  only giving the next project-specific instruction.
 - Handle most unit-test and documentation writing after I implement the
   corresponding behavior.
 - Plan significant changes before implementing them.
