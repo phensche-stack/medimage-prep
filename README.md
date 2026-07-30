@@ -51,6 +51,7 @@ Run the CLI:
 medimage-prep --help
 medimage-prep version-info
 medimage-prep inspect path\to\image.nii.gz
+medimage-prep inspect path\to\image.nii.gz --json
 ```
 
 ## NIfTI inspection
@@ -73,6 +74,25 @@ declared spatial metadata is scientifically correct.
 
 If both qform and sform codes are zero, the command warns that orientation is
 based on NiBabel's fallback affine.
+
+### JSON output
+
+Add `--json` to produce a versioned, machine-readable representation of the
+same allowlisted metadata:
+
+```powershell
+medimage-prep inspect path\to\image.nii.gz --json
+```
+
+The JSON object includes `schema_version`, format, dimensions, spatial and
+temporal metadata, data type, orientation, origin, affine, qform/sform codes,
+and a `warnings` array. Schema version `1` identifies the structure of this
+output; it is separate from the installed `medimage-prep` version.
+
+For 3D images, temporal fields are present with JSON `null` values. If the
+image has no declared qform or sform, the fallback-affine warning is included
+in the `warnings` array instead of being written separately to stderr. Errors
+still use stderr and a nonzero exit code.
 
 Run the quality checks:
 
